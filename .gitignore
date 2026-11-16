@@ -361,3 +361,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Uploaded oil packet images (served through the API, not committed)
+Oil System/wwwroot/OilPackets-IMG/
+/oil-system-graph
+/OilPackets-IMG-plan.md

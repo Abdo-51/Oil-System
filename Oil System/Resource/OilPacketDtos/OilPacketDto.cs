@@ -13,5 +13,8 @@
         public decimal BuyingPrice { get; set; }
         public string BrandName { get; set; } = string.Empty;
         public string CategoryName { get; set; } = string.Empty;
+        public string? ThumbnailBase64 { get; set; }
+        public string? ImageBase64 { get; set; }
+        public string? ImageContentType { get; set; }
     }
 }

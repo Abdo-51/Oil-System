@@ -41,7 +41,7 @@ using (var scope = app.Services.CreateScope())
 }
 
 //}
-app.UseCors("OilSystem");
+app.UseCors("public");
 
 app.UseMiddleware<CustomMiddleware>();
 

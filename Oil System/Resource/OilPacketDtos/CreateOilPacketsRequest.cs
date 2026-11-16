@@ -14,6 +14,7 @@ namespace Oil_System.Resource.OilPacketDtos
         public decimal BuyingPrice { get; set; }
         public Guid BrandId { get; set; }
         public Guid CategoryId { get; set; }
+        public string? ImageBase64 { get; set; }
     }
 
     public class CreateOilPacketsRequestValidator : AbstractValidator<CreateOilPacketsRequest>
@@ -30,6 +31,7 @@ namespace Oil_System.Resource.OilPacketDtos
             RuleFor(x => x.BuyingPrice).GreaterThan(0).WithMessage("Buying Price must be greater than 0.");
             RuleFor(x => x.BrandId).NotEmpty().WithMessage("BrandId is required.");
             RuleFor(x => x.CategoryId).NotEmpty().WithMessage("CategoryId is required.");
+            RuleFor(x => x.ImageBase64).Must(OilPacketImageRules.IsValid).WithMessage("Image must be valid base64 data and 2 MB or smaller.");
         }
     }
 }

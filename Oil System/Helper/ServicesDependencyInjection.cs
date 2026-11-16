@@ -92,7 +92,7 @@ namespace Oil_System.Helper
                         partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
                         factory: partition => new FixedWindowRateLimiterOptions
                         {
-                            PermitLimit = 10, // Maximum number of requests
+                            PermitLimit = 1000, // Maximum number of requests
                             Window = TimeSpan.FromMinutes(1), // Time window
                             QueueProcessingOrder = QueueProcessingOrder.OldestFirst,
                             QueueLimit = 0 // No queuing
@@ -114,6 +114,16 @@ namespace Oil_System.Helper
                 options.AddPolicy("OilSystem", builder =>
                 {
                     builder.WithOrigins("http://oilsystem.runasp.net/") // Replace with your actual frontend URLs
+                           .AllowAnyMethod()
+                           .AllowAnyHeader();
+                });
+            });
+
+            services.AddCors(options =>
+            {
+                options.AddPolicy("public", builder =>
+                {
+                    builder.AllowAnyOrigin() // Replace with your actual frontend URLs
                            .AllowAnyMethod()
                            .AllowAnyHeader();
                 });

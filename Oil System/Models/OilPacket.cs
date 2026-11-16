@@ -20,5 +20,8 @@ namespace Oil_System.Models
         public Guid CategoryId { get; set; }
         public virtual Category? Category { get; set; }
 
+        public string? ImageFileName { get; set; }
+        public string? ThumbnailFileName { get; set; }
+
     }
 }
