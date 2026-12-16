@@ -22,6 +22,7 @@ namespace Oil_System.Controllers
         #endregion
 
         #region Methods
+        [Authorize(Roles = "Cashier,Admin")]
         [HttpPost(ApiRoute.Brand.GetAllBrands)]
         public async Task<IActionResult> GetAllBrands(SearchBrandsRequest request)
         {
