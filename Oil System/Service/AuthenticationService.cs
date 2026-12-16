@@ -250,19 +250,23 @@ namespace Oil_System.Service
         public async Task<BaseResponse<AppUserDto>> UpdateUserAsync(AppUserDto request)
         {
             var user = await _userManager.FindByIdAsync(request.Id.ToString());
-
             if (user == null)
                 return BadRequest<AppUserDto>("User not found");
 
-            var result = await _userManager.UpdateAsync(_mapper.Map(request, user));
-
+            _mapper.Map(request, user);
+            var result = await _userManager.UpdateAsync(user);
             if (!result.Succeeded)
+                return BadRequest<AppUserDto>($"Failed to update user because {result.Errors.FirstOrDefault()?.Description}");
+
+            if (!string.IsNullOrWhiteSpace(request.Password))
             {
-                var error = result?.Errors?.FirstOrDefault().Description;
-                return BadRequest<AppUserDto>($"Failed to update user because {error}");
+                var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+                result = await _userManager.ResetPasswordAsync(user, token, request.Password);
+                if (!result.Succeeded)
+                    return BadRequest<AppUserDto>($"Failed to change password because {result.Errors.FirstOrDefault()?.Description}");
             }
 
-            return Success<AppUserDto>(_mapper.Map<AppUserDto>(user));
+            return Success(_mapper.Map<AppUserDto>(user));
         }
         #endregion
 
