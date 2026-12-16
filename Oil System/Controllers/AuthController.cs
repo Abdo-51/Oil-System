@@ -1,4 +1,5 @@
 ﻿using FluentValidation;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Oil_System.Contract;
 using Oil_System.Contract.Request.Authentcation;
@@ -7,6 +8,7 @@ using Oil_System.Service;
 
 namespace Oil_System.Controllers
 {
+    [Authorize]
     [ApiController]
     public class AuthController : AppControllerBase
     {
@@ -41,7 +43,6 @@ namespace Oil_System.Controllers
             return GenericResult(result);
         }
 
-        //[Authorize(Roles = "Admin")]
         [HttpPost(ApiRoute.Account.Register)]
         public async Task<IActionResult> CreateUserAsync(RegisterRequest request)
         {
@@ -60,7 +61,7 @@ namespace Oil_System.Controllers
             return GenericResult(result);
         }
 
-
+        [AllowAnonymous]
         [HttpPost(ApiRoute.Account.Login)]
         public async Task<IActionResult> LoginUserAsync(LoginRequest request)
         {
@@ -68,7 +69,6 @@ namespace Oil_System.Controllers
             return GenericResult(result);
         }
 
-        //[Authorize(Roles = "Admin")]
         [HttpPost(ApiRoute.Account.UpdateStatus)]
         public async Task<IActionResult> UpdateStatusAsync(ChangeStatusRequest request)
         {

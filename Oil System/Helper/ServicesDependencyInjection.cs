@@ -20,21 +20,54 @@ namespace Oil_System.Helper
     {
         public static IServiceCollection injectservices(this IServiceCollection services, IConfiguration configuration)
         {
-            #region DatabaseContext registeration
+            // DatabaseContext registeration
+            services.AddDbContextConfigure(configuration);
 
+            // Identity registeration
+            services.AddIdentityConfigure();
+
+            // JWT Authentication registeration
+            services.AddJWTConfigure(configuration);
+
+            // Swagger registeration
+            services.AddSwaggerGenConfigure();
+
+            // RateLimiting registeration
+            services.AddRateLimiterConfigure();
+
+            //Register FluentValidation
+            services.AddValidatorsFromAssemblies(new[] { typeof(RegisterRequestValidator).Assembly });
+
+            //Register Automapper
+            services.AddAutoMapper(cfg => cfg.AddProfile<Profiling>());
+
+            // Add CORS policy
+            services.AddCORSPolicyConfigure();
+
+            // Custom Services registeration
+            services.AddCustomServicesConfigure();
+
+            return services;
+        }
+
+        private static IServiceCollection AddDbContextConfigure(this IServiceCollection services, IConfiguration configuration)
+        {
             services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(configuration.GetConnectionString("YusufConnection")) // AbdoConnection Replace with your actual connection string name
                 .UseLazyLoadingProxies());
+            return services;
+        }
 
-            #endregion
-
-            #region Identity registeration
+        private static IServiceCollection AddIdentityConfigure(this IServiceCollection services)
+        {
             services.AddIdentity<AppUser, IdentityRole>()
                     .AddEntityFrameworkStores<ApplicationDbContext>()
                     .AddDefaultTokenProviders();
-            #endregion
+            return services;
+        }
 
-            #region JWT Authentication registeration
+        private static IServiceCollection AddJWTConfigure(this IServiceCollection services, IConfiguration configuration)
+        {
             var jwtKey = configuration["Jwt:Key"];
 
             services.AddAuthentication(options =>
@@ -56,9 +89,12 @@ namespace Oil_System.Helper
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey!))
                 };
             });
-            #endregion
 
-            #region Swagger registeration
+            return services;
+        }
+
+        private static IServiceCollection AddSwaggerGenConfigure(this IServiceCollection services)
+        {
             services.AddSwaggerGen(opt =>
             {
                 // 1. Define the security scheme
@@ -81,9 +117,11 @@ namespace Oil_System.Helper
                     [new OpenApiSecuritySchemeReference("Bearer", document)] = new List<string>()
                 });
             });
-            #endregion
+            return services;
+        }
 
-            #region RateLimiting registeration
+        private static IServiceCollection AddRateLimiterConfigure(this IServiceCollection services)
+        {
             services.AddRateLimiter(options =>
             {
                 options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(httpContext =>
@@ -100,15 +138,11 @@ namespace Oil_System.Helper
                 });
                 options.RejectionStatusCode = 429; // Too Many Requests
             });
-            #endregion
+            return services;
+        }
 
-            //Register FluentValidation
-            services.AddValidatorsFromAssemblies(new[] { typeof(RegisterRequestValidator).Assembly });
-
-            //Register Automapper
-            services.AddAutoMapper(cfg => cfg.AddProfile<Profiling>());
-
-            #region Add CORS policy
+        private static IServiceCollection AddCORSPolicyConfigure(this IServiceCollection services)
+        {
             services.AddCors(options =>
             {
                 options.AddPolicy("OilSystem", builder =>
@@ -128,16 +162,16 @@ namespace Oil_System.Helper
                            .AllowAnyHeader();
                 });
             });
-            #endregion
+            return services;
+        }
 
-            #region Custom Services registeration
+        private static IServiceCollection AddCustomServicesConfigure(this IServiceCollection services)
+        {
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IAuthenticationService, AuthenticationService>();
             services.AddScoped<IOilPacketService, OilPacketService>();
             services.AddScoped<ICategoryService, CategoryService>();
             services.AddScoped<IBrandService, BrandService>();
-            #endregion
-
             return services;
         }
     }

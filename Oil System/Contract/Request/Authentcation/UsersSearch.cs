@@ -20,7 +20,10 @@ namespace Oil_System.Contract.Request.Authentcation
             {
                 FilterBy.Add(user => user.PhoneNumber == PhoneNumber);
             }
-            FilterBy.Add(user => user.IsActive == IsActived);
+            if (IsActived)
+            {
+                FilterBy.Add(user => user.IsActive == IsActived);
+            }
         }
     }
 }
