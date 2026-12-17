@@ -19,6 +19,7 @@ namespace Oil_System.Repository.Data
         public virtual DbSet<OilPacket> OilPackets { get; set; }
         public virtual DbSet<Brand> Brands { get; set; }
         public DbSet<Category> Categories { get; set; }
+        public DbSet<CategoryAttribute> CategoryAttributes { get; set; }
         public DbSet<AppUser> AppUsers { get; set; }
     }
 }

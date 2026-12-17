@@ -40,5 +40,15 @@
             public const string UpdateCategory = "api/Categories/updateCategory";
             public const string DeleteCategory = "api/Categories/deleteCategory/{id}";
         }
+
+        public static class CategoryAttribute
+        {
+            public const string GetAllCategoryAttributes = "api/CategoryAttributes/CategoryAttributes";
+            public const string GetCategoryAttributeById = "api/CategoryAttributes/CategoryAttribute/{id}";
+            public const string GetAttributesByCategoryId = "api/CategoryAttributes/CategoryAttributesByCategory/{categoryId}";
+            public const string CreateCategoryAttribute = "api/CategoryAttributes/createCategoryAttribute";
+            public const string UpdateCategoryAttribute = "api/CategoryAttributes/updateCategoryAttribute";
+            public const string DeleteCategoryAttribute = "api/CategoryAttributes/deleteCategoryAttribute/{id}";
+        }
     }
 }

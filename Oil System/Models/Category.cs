@@ -6,5 +6,6 @@
         public string Description { get; set; } = string.Empty;
 
         public virtual ICollection<OilPacket> Products { get; set; } = new List<OilPacket>();
+        public virtual ICollection<CategoryAttribute> Attributes { get; set; } = new List<CategoryAttribute>();
     }
 }

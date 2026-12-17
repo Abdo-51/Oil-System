@@ -1,6 +1,7 @@
 ﻿using Oil_System.Models;
 using Oil_System.Resource.Authentication;
 using Oil_System.Resource.BrandDtos;
+using Oil_System.Resource.CategoryAttributeDtos;
 using Oil_System.Resource.CategoryDtos;
 using Oil_System.Resource.OilPacketDtos;
 
@@ -20,6 +21,11 @@ namespace Oil_System.Helper.Mapping
 
             #region Category to CategoryDto
             CreateMap<Category, CategoryDto>();
+            #endregion
+
+            #region CategoryAttribute to CategoryAttributeDto
+            CreateMap<CategoryAttribute, CategoryAttributeDto>()
+                .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category != null ? src.Category.Name : string.Empty));
             #endregion
 
             #region OilPackets to OilPacketDto

@@ -10,6 +10,7 @@ namespace Oil_System.BaseInterface.Implementation
         public IOilPacketsRepository oilPacketsRepository => new OilPacketsRepository(_context);
         public IBrandRepository brandRepository => new BrandRepository(_context);
         public ICategoryRepository categoryRepository => new CategoryRepository(_context);
+        public ICategoryAttributeRepository categoryAttributeRepository => new CategoryAttributeRepository(_context);
 
         #endregion
 

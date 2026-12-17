@@ -2,6 +2,7 @@
 using Oil_System.Models;
 using Oil_System.Resource.Authentication;
 using Oil_System.Resource.BrandDtos;
+using Oil_System.Resource.CategoryAttributeDtos;
 using Oil_System.Resource.CategoryDtos;
 using Oil_System.Resource.OilPacketDtos;
 
@@ -30,6 +31,15 @@ namespace Oil_System.Helper.Mapping
 
             #region UpdateCategoryRequest To Category
             CreateMap<UpdateCategoryRequest, Category>()
+                 .ForMember(dest => dest.UpdatedDate, opt => opt.MapFrom(src => DateTime.UtcNow));
+            #endregion
+
+            #region CreateCategoryAttributeRequest To CategoryAttribute
+            CreateMap<CreateCategoryAttributeRequest, CategoryAttribute>();
+            #endregion
+
+            #region UpdateCategoryAttributeRequest To CategoryAttribute
+            CreateMap<UpdateCategoryAttributeRequest, CategoryAttribute>()
                  .ForMember(dest => dest.UpdatedDate, opt => opt.MapFrom(src => DateTime.UtcNow));
             #endregion
 

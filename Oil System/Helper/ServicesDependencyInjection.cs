@@ -171,6 +171,7 @@ namespace Oil_System.Helper
             services.AddScoped<IAuthenticationService, AuthenticationService>();
             services.AddScoped<IOilPacketService, OilPacketService>();
             services.AddScoped<ICategoryService, CategoryService>();
+            services.AddScoped<ICategoryAttributeService, CategoryAttributeService>();
             services.AddScoped<IBrandService, BrandService>();
             return services;
         }
